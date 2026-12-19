@@ -507,6 +507,25 @@ def write_assembly_3mf(objects: list[dict], out_path: str) -> str:
     return str(out)
 
 
+def _start_outside_job(command_line: str) -> bool:
+    """Start a program through WMI (Win32_Process.Create). Returns False if that failed."""
+    ps = ("$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create "
+          "-Arguments @{CommandLine = $env:BAMBU_CONNECTOR_CMD}; exit [int]$r.ReturnValue")
+    env = dict(os.environ, BAMBU_CONNECTOR_CMD=command_line)
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], env=env,
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60,
+                           creationflags=0x08000000)  # no console window
+        _last_launch["result"] = (r.returncode, r.stderr[-500:])
+        return r.returncode == 0
+    except (OSError, subprocess.TimeoutExpired) as e:
+        _last_launch["result"] = (None, repr(e))
+        return False
+
+
+_last_launch: dict[str, Any] = {}
+
+
 def open_in_studio(studio: Studio, path: str) -> str:
     if not (studio.exe and studio.exe.exists()):
         raise ConnectorError("Bambu Studio executable not found.")
@@ -514,8 +533,12 @@ def open_in_studio(studio: Studio, path: str) -> str:
     kw: dict[str, Any] = dict(stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                               close_fds=True)
     if platform.system() == "Windows":
-        # Run Studio outside the connector's process group / job, so the window stays open when
-        # the connector (or Claude Desktop) stops.
+        # MCP clients run the server inside a Windows job that kills every child process when the
+        # server stops, and the job does not allow breaking away. A Bambu Studio started as our
+        # child would close (losing unsaved edits) when Claude quits. So ask Windows' WMI service
+        # to start it: that process is not ours and not in the job.
+        if _start_outside_job(subprocess.list2cmdline(cmd)):
+            return f"Opened {path} in Bambu Studio"
         flags = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
         try:
             subprocess.Popen(cmd, creationflags=flags | 0x01000000, **kw)  # + CREATE_BREAKAWAY_FROM_JOB
