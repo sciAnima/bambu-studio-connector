@@ -1,0 +1,11 @@
+{
+  "name": "bambu-studio-settings",
+  "displayName": "Bambu Studio Settings",
+  "version": "0.2.0",
+  "description": "Look up Bambu Lab print presets, write user presets, build ready-to-print Bambu Studio projects, and change a project's settings while Bambu Studio is open. Runs locally next to Bambu Studio.",
+  "author": { "name": "sciAnima" },
+  "license": "MIT",
+  "homepage": "https://github.com/sciAnima/bambu-studio-connector",
+  "repository": "https://github.com/sciAnima/bambu-studio-connector",
+  "keywords": ["3d-printing", "bambu-lab", "bambu-studio", "slicer", "print-settings"]
+}

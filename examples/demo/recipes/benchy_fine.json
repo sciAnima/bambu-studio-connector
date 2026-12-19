@@ -1,0 +1,18 @@
+{
+  "title": "3DBenchy, fine detail",
+  "summary": "PLA, 0.12 mm layers, 2 walls, 15% grid, slower outer wall for a clean hull. A test print to compare surface quality.",
+  "models": ["models/3DBenchy.stl"],
+  "process_base_prefix": ["0.12mm High Quality @BBL", "0.12mm Fine @BBL", "0.12mm"],
+  "process_name": "Benchy Fine 0.12mm",
+  "filament_base_prefix": ["Bambu PLA Basic @BBL"],
+  "process_overrides": {
+    "outer_wall_speed": 100,
+    "enable_support": 0
+  },
+  "filament_overrides": {},
+  "why": {
+    "layer_height 0.12": "Thin layers show the hull's curves and the lettering on the stern more cleanly.",
+    "outer_wall_speed 100": "A slower outer wall reduces ringing on the hull's flat sides.",
+    "enable_support 0": "Benchy is designed to print without supports; its overhangs and bridges are part of the test."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "bambu-studio": {
+      "command": "py",
+      "args": ["C:\\Users\\YOUR_NAME\\Documents\\bambu-studio-connector\\run_server.py"],
+      "env": {
+        "BAMBU_STUDIO_EXE": "C:\\Program Files\\Bambu Studio\\bambu-studio.exe"
+      }
+    }
+  }
+}

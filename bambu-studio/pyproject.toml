@@ -1,0 +1,6 @@
+[project]
+name = "bambu-studio-connector"
+version = "0.2.0"
+description = "Local MCP server that lets Claude read and change Bambu Studio print settings"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3,<3"]

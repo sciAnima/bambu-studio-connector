@@ -1,0 +1,23 @@
+{
+  "title": "Strong functional part (demo: 20 mm calibration cube)",
+  "summary": "PLA, 0.20 mm layers, 4 walls, 40% gyroid, 5 top / 4 bottom layers, no supports. For brackets, clips and other parts that carry load.",
+  "models": ["models/calibration_cube_20mm.stl"],
+  "process_base_prefix": ["0.20mm Standard @BBL", "0.20mm"],
+  "process_name": "Strong Part 0.20mm",
+  "filament_base_prefix": ["Bambu PLA Basic @BBL"],
+  "process_overrides": {
+    "wall_loops": 4,
+    "sparse_infill_density": "40%",
+    "sparse_infill_pattern": "gyroid",
+    "top_shell_layers": 5,
+    "bottom_shell_layers": 4,
+    "enable_support": 0
+  },
+  "filament_overrides": {},
+  "why": {
+    "wall_loops 4": "Most of a functional part's strength is in its perimeters; 4 x 0.42 mm is about 1.7 mm of solid wall.",
+    "sparse_infill 40% gyroid": "Gyroid is about equally strong in every direction and prints without crossing over itself.",
+    "top 5 / bottom 4": "Solid enough skins at 0.20 mm (1.0 mm top, 0.8 mm bottom) that infill does not show through.",
+    "enable_support 0": "The demo cube needs none; turn supports on for parts with overhangs past about 50 degrees."
+  }
+}
