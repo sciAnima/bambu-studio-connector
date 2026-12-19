@@ -1,0 +1,14 @@
+{
+  "name": "bambu-studio-connector",
+  "owner": { "name": "sciAnima" },
+  "metadata": {
+    "description": "Bambu Studio print-settings connector for Claude Code and Cowork"
+  },
+  "plugins": [
+    {
+      "name": "bambu-studio-settings",
+      "source": "./bambu-studio",
+      "description": "Look up Bambu Lab print presets, write user presets, build Bambu Studio projects, and change a project's settings while Bambu Studio is open."
+    }
+  ]
+}

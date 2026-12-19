@@ -26,9 +26,15 @@ nothing anywhere. Full details, the tool list and the privacy policy are in
 To register it by hand instead, merge `claude_desktop_config.example.json` into
 `%APPDATA%\Claude\claude_desktop_config.json` with your own path.
 
-### As a Claude plugin
-The folder [`bambu-studio/`](bambu-studio) is a plugin bundle (`.claude-plugin/plugin.json` and
-`.mcp.json`). It starts the server with [uv](https://docs.astral.sh/uv/), so install uv first.
+### Claude Code and Cowork (plugin)
+This repository is its own plugin marketplace. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
+first (the plugin starts the server with it), then in Claude Code run:
+```
+/plugin marketplace add sciAnima/bambu-studio-connector
+/plugin install bambu-studio-settings@bambu-studio-connector
+```
+In Cowork, add the same marketplace from the plugin settings. The plugin folder is
+[`bambu-studio/`](bambu-studio).
 
 ## Try it
 - "Use bambu-studio to list the process presets for Bambu Lab H2S 0.4 nozzle."

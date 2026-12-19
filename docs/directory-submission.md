@@ -1,5 +1,12 @@
 # Submitting to the Claude directory
 
+**Status (2026-12-19):** validation refuses the submission because the directory accepts local MCP
+servers, and any scripts or programs, only from **Verified** organizations. Verified status confirms
+that Anthropic knows the organization is a real company (a paid plan and a proven domain, requested from
+the portal's Help and appeals menu), so it is out of reach for a personal account for now.
+Until then the plugin is shared from this repository as its own marketplace (see the main README).
+The steps below still apply if the account becomes Verified.
+
 Checked against Anthropic's docs on 2026-12-19:
 [Publish to the directory](https://claude.com/docs/directory/publish),
 [plugin pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist),
