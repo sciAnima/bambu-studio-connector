@@ -16,7 +16,7 @@ chat users keep using the Claude Desktop config install from the main README.
 ## Ready in this repo
 - `bambu-studio/.claude-plugin/plugin.json`: name `bambu-studio-settings`, displayName, version, author, MIT license
 - `bambu-studio/.mcp.json`: starts `server.py` with `uv run --frozen ...` from the committed `uv.lock`
-- `bambu-studio/pyproject.toml` with no `[build-system]` / `[tool]` sections; no `requirements.txt` in the plugin folder
+- `bambu-studio/pyproject.toml` with no `[build-system]` / `[tool]` sections; no `requirements.txt` anywhere in the repo
 - `bambu-studio/README.md`: what it does, what it runs, reads and writes, and a Privacy Policy section
 - Every tool has a title and read-only / destructive hints
 - `claude plugin validate ./bambu-studio` passes
@@ -31,7 +31,7 @@ asked to change. That is the main risk.
 ## Steps (done by the repository owner on a paid Claude plan)
 1. Make the repository public (it may stay private while you validate, but must be public before the listing goes live).
 2. Connect GitHub on claude.ai and go to https://claude.ai/directory/manage.
-3. **Submit new > Plugin bundle**. Source: `sciAnima/bambu-studio-connector`, plugin path `bambu-studio`, branch `main`.
+3. **Submit new > Plugin bundle**. Source: `sciAnima/bambu-studio-connector`. Open "Plugin in a subfolder or on another branch?" and set the path to `bambu-studio` (without it the whole repo is scanned and the 11 MB demo Benchy fails the 5 MiB file limit), branch `main`.
 4. **Validate**, then fix anything marked Blocking.
 5. Listing details come from `plugin.json` and the README.
 6. Data handling: no personal data is collected and nothing is sent anywhere; the server makes no network connections.

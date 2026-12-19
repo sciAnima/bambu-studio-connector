@@ -9,7 +9,7 @@ if (-not $py) { throw "Python not found. Install Python 3.11+ from python.org (t
 $py = $py.Source
 Write-Host "Python: $py"
 
-& $py -m pip install --user -r "$here\requirements.txt"
+& $py -m pip install --user "mcp>=2.3,<3"
 
 # Register in Claude Desktop (backs up the old config first)
 $cfgDir = Join-Path $env:APPDATA "Claude"
